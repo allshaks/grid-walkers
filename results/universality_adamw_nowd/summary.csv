@@ -1,0 +1,26 @@
+label,group,n_layers,n_heads,d_head,d_model,n_ctx,run_dir,wsv_pre_mlp,wsv_post_mlp
+V1 (DH 8),V1,1,1,8,8,8,data/selected_runs/adamw_nowd_dh8/run_0_L1_H1_DH8_DM8_lattice_walk,0.13384592406604873,0.10442054827547455
+V2 (DH 8),V2,1,1,8,8,8,data/selected_runs/adamw_nowd_dh8/run_1_L1_H1_DH8_DM8_lattice_walk,0.07854999850905556,0.11853243760577822
+"V3 1L (DH 8, H 1)",V3-1L,1,1,8,8,8,data/selected_runs/adamw_nowd_dh8/run_2_L1_H1_DH8_DM8_lattice_walk,0.14398533812637043,0.13585759702475217
+"V3 1L (DH 8, H 2)",V3-1L,1,2,8,16,8,data/selected_runs/adamw_nowd_dh8/run_5_L1_H2_DH8_DM16_lattice_walk,0.030973882552529815,0.02502412900150264
+"V3 2L (DH 8, H 2)",V3-2L,2,2,8,16,8,data/selected_runs/adamw_nowd_dh8/run_11_L2_H2_DH8_DM16_lattice_walk,0.04508612191019556,0.016652750500855826
+V1 (DH 16),V1,1,1,16,16,8,data/selected_runs/adamw_nowd_dh16/run_0_L1_H1_DH16_DM16_lattice_walk,0.03670141739063111,0.014150407056534023
+V2 (DH 16),V2,1,1,16,16,8,data/selected_runs/adamw_nowd_dh16/run_1_L1_H1_DH16_DM16_lattice_walk,0.029184363812793265,0.016585016800180572
+"V3 1L (DH 16, H 1)",V3-1L,1,1,16,16,8,data/selected_runs/adamw_nowd_dh16/run_2_L1_H1_DH16_DM16_lattice_walk,0.04447100876927527,0.02796867427016543
+"V3 1L (DH 16, H 2)",V3-1L,1,2,16,32,8,data/selected_runs/adamw_nowd_dh16/run_5_L1_H2_DH16_DM32_lattice_walk,0.011434169697164726,0.005666774232019636
+"V3 2L (DH 16, H 2)",V3-2L,2,2,16,32,8,data/selected_runs/adamw_nowd_dh16/run_11_L2_H2_DH16_DM32_lattice_walk,0.015078531108842183,0.007856346168170767
+V1 (DH 32),V1,1,1,32,32,8,data/selected_runs/adamw_nowd_dh32/run_0_L1_H1_DH32_DM32_lattice_walk,0.010204202125557262,0.004337526767089789
+V2 (DH 32),V2,1,1,32,32,8,data/selected_runs/adamw_nowd_dh32/run_1_L1_H1_DH32_DM32_lattice_walk,0.010011682929757636,0.005479699838323369
+"V3 1L (DH 32, H 1)",V3-1L,1,1,32,32,8,data/selected_runs/adamw_nowd_dh32/run_2_L1_H1_DH32_DM32_lattice_walk,0.016631769226046127,0.009189230824308468
+"V3 1L (DH 32, H 2)",V3-1L,1,2,32,64,8,data/selected_runs/adamw_nowd_dh32/run_5_L1_H2_DH32_DM64_lattice_walk,0.0064347781325209425,0.0011936131666778701
+"V3 2L (DH 32, H 2)",V3-2L,2,2,32,64,8,data/selected_runs/adamw_nowd_dh32/run_11_L2_H2_DH32_DM64_lattice_walk,0.004268844573695297,0.002091242498900647
+V1 (DH 64),V1,1,1,64,64,8,data/selected_runs/adamw_nowd_dh64/run_0_L1_H1_DH64_DM64_lattice_walk,0.0014938336095966208,0.00032688148416438437
+V2 (DH 64),V2,1,1,64,64,8,data/selected_runs/adamw_nowd_dh64/run_1_L1_H1_DH64_DM64_lattice_walk,0.0019394459951212067,0.00047563597964838734
+"V3 1L (DH 64, H 1)",V3-1L,1,1,64,64,8,data/selected_runs/adamw_nowd_dh64/run_2_L1_H1_DH64_DM64_lattice_walk,0.00902848144648839,0.002773595331365892
+"V3 1L (DH 64, H 2)",V3-1L,1,2,64,128,8,data/selected_runs/adamw_nowd_dh64/run_5_L1_H2_DH64_DM128_lattice_walk,0.003166299154972585,0.00031607574170931655
+"V3 2L (DH 64, H 2)",V3-2L,2,2,64,128,8,data/selected_runs/adamw_nowd_dh64/run_11_L2_H2_DH64_DM128_lattice_walk,0.0018423699201452193,0.0006422871679700778
+V1 (DH 128),V1,1,1,128,128,8,data/selected_runs/adamw_nowd_dh128/run_0_L1_H1_DH128_DM128_lattice_walk,0.00019094602805099192,5.287388972529798e-05
+V2 (DH 128),V2,1,1,128,128,8,data/selected_runs/adamw_nowd_dh128/run_1_L1_H1_DH128_DM128_lattice_walk,0.0002807005893171255,6.191779258595131e-05
+"V3 1L (DH 128, H 1)",V3-1L,1,1,128,128,8,data/selected_runs/adamw_nowd_dh128/run_2_L1_H1_DH128_DM128_lattice_walk,0.0033423529496606013,0.00022463913534098283
+"V3 1L (DH 128, H 2)",V3-1L,1,2,128,256,8,data/selected_runs/adamw_nowd_dh128/run_5_L1_H2_DH128_DM256_lattice_walk,0.0020238470277996676,0.00010368290980643757
+"V3 2L (DH 128, H 2)",V3-2L,2,2,128,256,8,data/selected_runs/adamw_nowd_dh128/run_11_L2_H2_DH128_DM256_lattice_walk,0.0009724484709005702,0.00043176436968829615

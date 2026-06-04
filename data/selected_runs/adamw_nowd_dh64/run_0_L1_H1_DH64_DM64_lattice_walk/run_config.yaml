@@ -1,0 +1,41 @@
+global_config:
+  device: cpu
+  scheduler: false
+  val_every: 10
+  wandb: false
+model_config:
+  act_fn: relu
+  attn_only: false
+  d_head: 64
+  d_mlp: 256
+  d_model: 64
+  dtype: float32
+  n_ctx: 8
+  n_heads: 1
+  n_layers: 1
+  normalization_type: LN
+  seed: null
+process_config:
+  backend: torch
+  device: cpu
+  holes: []
+  intentions:
+  - - 0
+    - 0
+  name: lattice_walk
+  top: 20
+run_id: run_0_L1_H1_DH64_DM64_lattice_walk
+train_config:
+  batch_size: 256
+  batches_per_epoch: 70
+  bos: false
+  final_lr_frac: 0.1
+  learning_rate: 0.0001
+  lr_schedule: cosine_warmup
+  n_epochs: 10000
+  optimizer: adamw
+  save_frac: 0.005
+  test_frac: 0.0
+  warmup_frac: 0.03
+  weight_decay: 0
+model_type: transformer

@@ -1,0 +1,121 @@
+schema_version: 2
+artifact_name: arxiv-code
+status: assembled_draft
+created_date: "2026-05-29"
+
+release:
+  shape: standalone_github_repository
+  license: MIT
+  package_manager: uv
+  python: ">=3.11,<3.13"
+  public_commands:
+    reproduce: "uv run python scripts/run_all_figures.py --device cpu --output-dir outputs"
+    train_transformer_smoke: "uv run python scripts/train_model.py --config configs/smoke_transformer.yaml --output-dir outputs/smoke_training/transformer --device cpu"
+    train_rnn_smoke: "uv run python scripts/train_model.py --config configs/smoke_rnn.yaml --output-dir outputs/smoke_training/rnn --device cpu"
+
+source_files:
+  helpers:
+    - "lattice_walk_repro/walk_engine/logGreensFunction.py"
+    - "lattice_walk_repro/walk_engine/compute_walk_grid.py"
+    - "lattice_walk_repro/walk_engine/path_completions.py"
+    - "lattice_walk_repro/analysis/effective_field.py"
+    - "lattice_walk_repro/analysis/features.py"
+    - "lattice_walk_repro/analysis/geometry.py"
+    - "lattice_walk_repro/analysis/ground_truth.py"
+    - "lattice_walk_repro/analysis/lattice_metrics.py"
+    - "lattice_walk_repro/analysis/model_loading.py"
+    - "lattice_walk_repro/analysis/r2.py"
+    - "lattice_walk_repro/analysis/rnn.py"
+    - "lattice_walk_repro/analysis/style.py"
+    - "lattice_walk_repro/lattice_data.py"
+    - "lattice_walk_repro/plot_utils.py"
+    - "lattice_walk_repro/rnn_models.py"
+    - "lattice_walk_repro/training_core.py"
+  training_configs:
+    - "configs/smoke_transformer.yaml"
+    - "configs/smoke_rnn.yaml"
+  scripts:
+    # Entrypoints
+    - "scripts/run_all_figures.py"
+    - "scripts/train_model.py"
+    # Paper figures and tables (one script per output; run by run_all_figures.py)
+    - "scripts/figures/tab_feature_r2_arch.py"
+    - "scripts/figures/tab_walker_losses.py"
+    - "scripts/figures/fig_walker_schematics.py"
+    - "scripts/figures/fig_activation_geometry_combined.py"
+    - "scripts/figures/fig_activation_to_feature_r2_all_dheads.py"
+    - "scripts/figures/fig_r2_universality_combined.py"
+    - "scripts/figures/fig_universality.py"
+    - "scripts/figures/fig_first_layer_encoding.py"
+    - "scripts/figures/fig_feature_pipeline.py"
+    - "scripts/figures/fig_output_logit_pca_dim.py"
+    - "scripts/figures/fig_cross_arch_cka.py"
+    - "scripts/figures/fig_rnn_capacity.py"
+    - "scripts/figures/fig_rnn_geometry_variants_combined.py"
+    - "scripts/figures/fig_rnn_loss_curves.py"
+    # Expensive cache/recompute steps (the figures plot from shipped CSV caches)
+    - "scripts/caches/universality_cka.py"
+    - "scripts/caches/inventory_rnn_runs.py"
+    - "scripts/caches/analyze_rnn_zoo.py"
+    - "scripts/caches/rnn_transformer_cka.py"
+    - "scripts/caches/compute_walker_o_forbidden_logits.py"
+    # Imported helpers (not run directly)
+    - "scripts/_shared/run_selections.py"
+
+data_file_sets:
+  transformer_final_runs:
+    roots:
+      - "data/selected_runs/adamw_nowd_dh8"
+      - "data/selected_runs/adamw_nowd_dh16"
+      - "data/selected_runs/adamw_nowd_dh32"
+      - "data/selected_runs/adamw_nowd_dh64"
+      - "data/selected_runs/adamw_nowd_dh128"
+    include_per_run:
+      - "run_config.yaml"
+      - "loss.csv"
+      - "1248253440.pt"
+    expected_run_count: 60
+  rnn_final_runs:
+    roots:
+      - "data/selected_runs/rnn_runs_16_32"
+      - "data/selected_runs/rnn_runs_64"
+      - "data/selected_runs/rnn_runs_128_256"
+    include_per_run:
+      - "run_config.yaml"
+      - "loss.csv"
+      - "1248253440.pt"
+    expected_run_count: 60
+  cached_results:
+    - "results/universality_adamw_nowd"
+    - "results/universality_full_arch"
+    - "results/rnn_universality"
+    - "results/walker_o_forbidden_logits/walker_o_forbidden_logits_summary.csv"
+
+paper_targets:
+  figures:
+    - "figs/walker_schematics.pdf"
+    - "figs/fig_activation_geometry_combined.pdf"
+    - "figs/fig_r2_universality_combined.pdf"
+    - "figs/fig_first_layer_encoding_summary.pdf"
+    - "figs/fig_pipeline_angled_raw_logits.pdf"
+    - "figs/fig_features.pdf"
+    - "figs/fig_activation_to_feature_r2_all_dheads.pdf"
+    - "figs/fig_cka_full.pdf"
+    - "figs/fig_output_logit_pca_dim_raw_logits.pdf"
+    - "figs/fig_rnn_capacity_loss.pdf"
+    - "figs/fig_rnn_capacity_r2.pdf"
+    - "figs/fig_rnn_geometry_variants_combined.pdf"
+    - "figs/fig_cka_residual_all_walkers.pdf"
+    - "figs/loss_curves_grid.pdf"
+    - "figs/rnn_loss_curves_grid.pdf"
+  tables:
+    - "tab_feature_r2_arch.tex"
+    - "tab_walker_losses.tex"
+    - "tab_rnn_losses.tex"
+  csv_sidecars:
+    - "figs/fig_activation_geometry_combined.csv"
+    - "figs/fig_activation_to_feature_r2_all_dheads.csv"
+    - "figs/fig_r2_universality_combined.csv"
+    - "figs/fig_output_logit_pca_dim_raw_logits.csv"
+    - "figs/run_summary.csv"
+    - "figs/rnn_loss_curves_grid.csv"

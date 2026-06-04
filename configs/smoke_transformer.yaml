@@ -1,0 +1,34 @@
+run_id: smoke_transformer
+model_type: transformer
+global_config:
+  seed: 0
+model_config:
+  act_fn: relu
+  attn_only: false
+  d_head: 8
+  d_mlp: 32
+  d_model: 16
+  dtype: float32
+  n_ctx: 8
+  n_heads: 2
+  n_layers: 1
+  normalization_type: LN
+  seed: 0
+process_config:
+  name: lattice_walk
+  top: 12
+  holes: []
+  intentions:
+    - [-2, 0]
+    - [2, 0]
+  num_emissions: 4
+train_config:
+  batch_size: 32
+  batches_per_epoch: 4
+  n_epochs: 2
+  learning_rate: 0.001
+  optimizer: adamw
+  weight_decay: 0.0
+  lr_schedule: cosine_warmup
+  warmup_frac: 0.1
+  final_lr_frac: 0.2

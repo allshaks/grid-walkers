@@ -1,0 +1,43 @@
+global_config:
+  device: cpu
+  scheduler: false
+  val_every: 10
+  wandb: false
+model_config:
+  bidirectional: false
+  dropout: 0.0
+  dtype: float32
+  hidden_size: 64
+  n_ctx: 8
+  num_layers: 2
+  rnn_type: GRU
+  seed: null
+process_config:
+  backend: torch
+  device: cpu
+  holes: []
+  intentions:
+  - - -4
+    - 0
+  - - 4
+    - 0
+  name: lattice_walk
+  top: 20
+run_id: run_10_L2_H64_GRU_uni_lattice_walk
+train_config:
+  batch_size: 256
+  batches_per_epoch: 70
+  betas:
+  - 0.9
+  - 0.95
+  bos: false
+  final_lr_frac: 0.1
+  learning_rate: 0.0001
+  lr_schedule: cosine_warmup
+  n_epochs: 10000
+  optimizer: adamw
+  save_frac: 0.005
+  test_frac: 0.0
+  warmup_frac: 0.03
+  weight_decay: 0
+model_type: rnn
