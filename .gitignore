@@ -6,3 +6,6 @@ __pycache__/
 CLAUDE.md
 outputs/*
 !outputs/.gitkeep
+
+# Confidential NeurIPS reviews, submitted PDFs, and rebuttal materials — never commit to the public repo
+neurips_reviews/
